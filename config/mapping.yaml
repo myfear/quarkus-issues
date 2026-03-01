@@ -1,0 +1,144 @@
+# Map Quarkus area/* labels to product buckets for downstream optimization
+# (Red Hat Build of Quarkus, IBM Build of Quarkus).
+# Unmapped areas end up in "Other".
+
+product_buckets:
+  # Runtime / dependency injection / core
+  area/arc: Runtime/DI
+  area/core: Runtime/DI
+  area/bootstrap: Runtime/DI
+  area/classloader: Runtime/DI
+  area/context-propagation: Runtime/DI
+  area/mutiny: Runtime/DI
+  area/foundation: Runtime/DI
+  area/jakarta: Runtime/DI
+  area/java-25: Runtime/DI
+  area/reactive: Runtime/DI
+  area/reactive-streams-operators: Runtime/DI
+
+  # Data / persistence
+  area/hibernate-orm: Data/Persistence
+  area/hibernate-reactive: Data/Persistence
+  area/hibernate-search: Data/Persistence
+  area/hibernate-validator: Data/Persistence
+  area/panache: Data/Persistence
+  area/jdbc: Data/Persistence
+  area/agroal: Data/Persistence
+  area/reactive-sql-clients: Data/Persistence
+  area/flyway: Data/Persistence
+  area/liquibase: Data/Persistence
+  area/mongodb: Data/Persistence
+  area/elasticsearch: Data/Persistence
+  area/neo4j: Data/Persistence
+  area/infinispan: Data/Persistence
+  area/redis: Data/Persistence
+  area/narayana: Data/Persistence
+  area/lra: Data/Persistence
+  area/cache: Data/Persistence
+
+  # Messaging
+  area/kafka: Messaging
+  area/kafka-streams: Messaging
+  area/reactive-messaging: Messaging
+  area/artemis: Messaging
+  area/amqp: Messaging
+  area/rabbitmq: Messaging
+
+  # Cloud / Serverless
+  area/kubernetes: Cloud/Serverless
+  area/openshift: Cloud/Serverless
+  area/knative: Cloud/Serverless
+  area/amazon-lambda: Cloud/Serverless
+  area/azure-functions: Cloud/Serverless
+  area/google-cloud-functions: Cloud/Serverless
+  area/funqy: Cloud/Serverless
+  area/native-image: Cloud/Serverless
+  area/container-image: Cloud/Serverless
+
+  # Web & Communication APIs
+  area/rest: Web/API
+  area/rest-client: Web/API
+  area/resteasy-classic: Web/API
+  area/openapi: Web/API
+  area/graphql: Web/API
+  area/grpc: Web/API
+  area/websockets: Web/API
+  area/qute: Web/API
+  area/stork: Web/API
+
+  # DevEx / Tooling
+  area/devtools: DevEx/Tooling
+  area/cli: DevEx/Tooling
+  area/maven: DevEx/Tooling
+  area/gradle: DevEx/Tooling
+  area/devmode: DevEx/Tooling
+  area/devservices: DevEx/Tooling
+  area/testing: DevEx/Tooling
+  area/continuous-testing: DevEx/Tooling
+  area/codestarts: DevEx/Tooling
+  area/extension-codestarts: DevEx/Tooling
+  area/upgradetool: DevEx/Tooling
+  area/ide: DevEx/Tooling
+  area/build: DevEx/Tooling
+  area/build-reproducibility: DevEx/Tooling
+  area/dependencies: DevEx/Tooling
+
+  # Security
+  area/security: Security
+  area/oidc: Security
+  area/oidc-interoperability: Security
+  area/keycloak: Security
+  area/keycloak-authorization: Security
+  area/securepipeline: Security
+  area/vault: Security
+  area/tls: Security
+
+  # Documentation
+  area/documentation: Documentation
+  area/docstyle: Documentation
+  area/adr: Documentation
+
+  # Observability
+  area/metrics: Observability
+  area/health: Observability
+  area/jaeger: Observability
+  area/tracing: Observability
+  area/logging: Observability
+  area/smallrye: Observability
+
+  # Languages & Ecosystem
+  area/kotlin: Languages/Ecosystem
+  area/scala: Languages/Ecosystem
+  area/spring: Languages/Ecosystem
+  area/jackson: Languages/Ecosystem
+  area/jaxb: Languages/Ecosystem
+  area/quarkiverse: Languages/Ecosystem
+  area/kogito: Languages/Ecosystem
+
+  # Maintenance
+  area/housekeeping: Maintenance
+  area/infra: Maintenance
+  area/infra-automation: Maintenance
+  area/performance: Maintenance
+  area/fault-tolerance: Maintenance
+  area/scheduler: Maintenance
+  area/mailer: Maintenance
+  area/picocli: Maintenance
+  area/netty: Maintenance
+  area/mcp: Maintenance
+  area/graphics: Maintenance
+
+# PM relevance: bucket -> tier (high, medium, low). Unmapped buckets default to medium.
+pm_relevance:
+  Runtime/DI: high
+  Data/Persistence: high
+  Security: high
+  Web/API: high
+  Cloud/Serverless: medium
+  DevEx/Tooling: medium
+  Observability: medium
+  Documentation: medium
+  Messaging: medium
+  Languages/Ecosystem: medium
+  Maintenance: low
+  Other: low
